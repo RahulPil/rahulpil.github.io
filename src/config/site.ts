@@ -3,7 +3,6 @@ export const SITE = {
   shortName: 'rahul',
   email: 'rahulpil@tamu.edu',
   location: 'Texas A&M University',
-  tagline: 'Machine learning, carefully.',
   description:
     'Projects, notes, and writing on machine learning — by Rahul Pillalamarri.',
   url: 'https://rahulpil.github.io',

@@ -127,6 +127,10 @@ hr {
 .link-accent {
   color: var(--accent);
   background-image: linear-gradient(var(--accent), var(--accent));
+  background-size: 100% 1px;
+}
+@media (hover: hover) {
+  .link-accent:hover { background-size: 100% 2px; }
 }
 
 /* Scroll reveal — applied via Intersection Observer */
@@ -351,7 +355,7 @@ hr {
 }
 .cta-link:hover { color: var(--accent); border-color: var(--accent); }
 
-.about-body--wide { max-width: none; }
+.about-body--wide { max-width: 52rem; }
 
 /* Mobile polish */
 @media (max-width: 640px) {

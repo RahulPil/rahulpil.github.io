@@ -1,6 +1,14 @@
 ---
 import { SITE } from '~/config/site';
 import ThemeToggle from '~/components/ThemeToggle.astro';
+import { getCollection } from 'astro:content';
+
+// Only link to Notes / Writing once something is published there.
+const hasNotes = (await getCollection('notes', ({ data }) => !data.draft)).length > 0;
+const hasBlog = (await getCollection('blog', ({ data }) => !data.draft)).length > 0;
+const nav = SITE.nav.filter(
+  ({ href }) => (href !== '/notes' || hasNotes) && (href !== '/blog' || hasBlog)
+);
 
 const path = Astro.url.pathname;
 const isActive = (href: string) =>
@@ -12,7 +20,7 @@ const isActive = (href: string) =>
       <span class="font-display text-xl tracking-tight">{SITE.shortName}<span class="logo-dot">.</span></span>
     </a>
     <nav class="flex items-center gap-1 text-sm sm:gap-2">
-      {SITE.nav.map((item, i) => (
+      {nav.map((item, i) => (
         <>
           {i > 0 && <span aria-hidden="true" class="nav-sep">·</span>}
           <a

@@ -103,6 +103,7 @@ const allItems: Item[] = [
     </Reveal>
   </section>
 
+  {allItems.length > 0 && (
   <section id="recently" class="section">
     <hr class="section-divider" />
     <Reveal class="section-header">
@@ -113,7 +114,6 @@ const allItems: Item[] = [
       <p class="section-subtitle">This is where you can find some of my recent thoughts.</p>
     </Reveal>
 
-    {allItems.length > 0 && (
       <ul class="recent-list">
         {allItems.map((item, i) => (
           <Reveal as="li" delay={i * 70}>
@@ -130,13 +130,13 @@ const allItems: Item[] = [
           </Reveal>
         ))}
       </ul>
-    )}
 
     <Reveal class="recent-cta" delay={300}>
-      <MagneticLink href="/notes" class="cta-link">All notes</MagneticLink>
-      <MagneticLink href="/blog" class="cta-link">All writing</MagneticLink>
+      {notes.length > 0 && <MagneticLink href="/notes" class="cta-link">All notes</MagneticLink>}
+      {blog.length > 0 && <MagneticLink href="/blog" class="cta-link">All writing</MagneticLink>}
     </Reveal>
   </section>
+  )}
 
   <section class="section">
     <hr class="section-divider" />
@@ -346,7 +346,7 @@ const allItems: Item[] = [
        !important is required because global.css sets `.display-xl { font-size: 4rem !important }`,
        which would otherwise win the cascade despite our higher-specificity selector. */
     .hero :global(.display-xl) {
-      font-size: clamp(0.9rem, 6vw, 1.625rem) !important;
+      font-size: clamp(2rem, 11.5vw, 4rem) !important;
       letter-spacing: -0.02em;
       overflow-wrap: normal;
     }

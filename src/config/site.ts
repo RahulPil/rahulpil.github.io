@@ -2,9 +2,9 @@ export const SITE = {
   name: 'Rahul Pillalamarri',
   shortName: 'rahul',
   email: 'rahulpil@tamu.edu',
-  location: 'Texas A&M University',
+  location: 'Carnegie Mellon University',
   description:
-    'Projects, notes, and writing on machine learning — by Rahul Pillalamarri.',
+    "Rahul Pillalamarri is a Machine Learning Engineer at Carnegie Mellon University's Software Engineering Institute.",
   url: 'https://rahulpil.github.io',
   social: {
     github: 'https://github.com/RahulPil',

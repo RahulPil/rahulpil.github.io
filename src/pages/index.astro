@@ -103,7 +103,6 @@ const allItems: Item[] = [
     </Reveal>
   </section>
 
-  {allItems.length > 0 && (
   <section id="recently" class="section">
     <hr class="section-divider" />
     <Reveal class="section-header">
@@ -114,6 +113,7 @@ const allItems: Item[] = [
       <p class="section-subtitle">This is where you can find some of my recent thoughts.</p>
     </Reveal>
 
+    {allItems.length > 0 ? (
       <ul class="recent-list">
         {allItems.map((item, i) => (
           <Reveal as="li" delay={i * 70}>
@@ -130,13 +130,15 @@ const allItems: Item[] = [
           </Reveal>
         ))}
       </ul>
+    ) : (
+      <p class="coming-soon">Coming soon.</p>
+    )}
 
     <Reveal class="recent-cta" delay={300}>
-      {notes.length > 0 && <MagneticLink href="/notes" class="cta-link">All notes</MagneticLink>}
-      {blog.length > 0 && <MagneticLink href="/blog" class="cta-link">All writing</MagneticLink>}
+      <MagneticLink href="/notes" class="cta-link">All notes</MagneticLink>
+      <MagneticLink href="/blog" class="cta-link">All writing</MagneticLink>
     </Reveal>
   </section>
-  )}
 
   <section class="section">
     <hr class="section-divider" />
@@ -255,6 +257,15 @@ const allItems: Item[] = [
     padding: 0;
     margin: 0;
     border-top: 1px solid var(--divider);
+  }
+  .coming-soon {
+    margin: 0;
+    padding: 1.25rem 0.25rem;
+    border-top: 1px solid var(--divider);
+    border-bottom: 1px solid var(--divider);
+    font-family: var(--font-display);
+    font-size: clamp(1.05rem, 2vw, 1.35rem);
+    color: var(--muted);
   }
   .recent-row {
     display: grid;
